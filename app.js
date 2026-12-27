@@ -357,9 +357,9 @@
     var act = e.target.closest('[data-act]');
     if (!act) return;
     var a = act.getAttribute('data-act');
-    if (a === 'next') { quizSession.idx++; quizSession.answered = false; quizSession.chosen = -1; renderQuiz(); }
-    else if (a === 'restart') { quizSession.queue = buildQueue(quizSession.mode); quizSession.idx = 0; quizSession.answered = false; quizSession.chosen = -1; renderQuiz(); }
-    else if (a === 'mode-random') { startMode('random'); }
+    if (a === 'next') { quizSession.idx++; quizSession.answered = false; quizSession.chosen = -1; renderQuiz(); scrollTopZero(); }
+    else if (a === 'restart') { quizSession.queue = buildQueue(quizSession.mode); quizSession.idx = 0; quizSession.answered = false; quizSession.chosen = -1; renderQuiz(); scrollTopZero(); }
+    else if (a === 'mode-random') { startMode('random'); scrollTopZero(); }
     else if (a === 'guide') { goGuide('stage', act.getAttribute('data-stage')); }
     else if (a === 'promo') { var c = act.getAttribute('data-cat'); goPromo(c === 'general' ? 'all' : c); }
   });
@@ -443,6 +443,15 @@
     var c = q.linkCat || q.promoCat || 'general';
     return (c && c !== 'general' && c !== 'food') ? c : null;
   }
+  function scrollTopZero() {
+    var go = function () {
+      try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); } catch (e) { window.scrollTo(0, 0); }
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+    go();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(go);
+  }
   function scrollToEl(el) {
     if (!el) return;
     try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { window.scrollTo(0, el.offsetTop || 0); }
@@ -495,7 +504,7 @@
     renderQuickQuestion();
     var f = $('#quick-flow');
     if (f) { f.classList.remove('quiz-enter'); void f.offsetWidth; f.classList.add('quiz-enter'); }
-    scrollToEl(f);
+    scrollTopZero();
   }
 
   function renderQuickQuestion() {
@@ -664,7 +673,7 @@
 
     box.innerHTML = h;
     setQuizView('result');
-    scrollToEl(box);
+    scrollTopZero();
 
     window.__catQuizLastResult = {
       stage: st.id, title: title, summary: summary, correct: s.correct, total: s.queue.length,
@@ -937,7 +946,7 @@
       if (act.getAttribute('data-qact') === 'next') {
         if (!quick) return;
         if (quick.idx + 1 >= quick.queue.length) showQuickResult();
-        else { quick.idx++; quick.answered = false; quick.chosen = -1; renderQuickQuestion(); scrollToEl(quickFlow); }
+        else { quick.idx++; quick.answered = false; quick.chosen = -1; renderQuickQuestion(); scrollTopZero(); }
       }
     });
   }
@@ -952,7 +961,7 @@
         else if (a === 'retry') {
           selectedAge = null; renderAgePicker(); quickHint('먼저 우리 고양이 나이를 골라 주세요 👆');
           var hint = $('#quick-hint'); if (hint) hint.classList.remove('picked');
-          setQuizView('entry'); scrollToEl($('#quick-entry'));
+          setQuizView('entry'); scrollTopZero();
         }
         else if (a === 'guide') { if (quick) goGuide('stage', quick.stageId); }
         else if (a === 'promo') { goPromo('all'); }
