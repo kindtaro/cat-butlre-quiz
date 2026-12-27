@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2A65A">
+<title>삼냥이 집사 레벨업</title>
+<meta name="description" content="우리 고양이 나이를 고르고 1분 맛보기 7문항으로 내 집사 레벨을 확인해 보세요. 아깽이부터 노령묘까지 생애주기 5단계 71문항 정밀 진단, 생애주기 가이드, 맞춤 추천템까지 무료.">
+<link rel="canonical" href="https://kindtaro.github.io/cat-butlre-quiz/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+
+<!-- Open Graph (카카오톡·페이스북·인스타 링크 미리보기) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="삼냥이 집사 레벨업">
+<meta property="og:title" content="삼냥이 집사 레벨업 — 1분 고양이 집사 레벨 테스트">
+<meta property="og:description" content="우리 고양이는 몇 단계 집사일까? 🐾 나이 고르고 7문항, 1분이면 내 집사 레벨과 맞춤 추천템을 알려 드려요.">
+<meta property="og:url" content="https://kindtaro.github.io/cat-butlre-quiz/">
+<meta property="og:image" content="https://kindtaro.github.io/cat-butlre-quiz/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="삼냥이 집사 레벨업 — 이슬이·네로·까꿍이와 함께하는 1분 집사 레벨 테스트">
+<meta property="og:locale" content="ko_KR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="삼냥이 집사 레벨업 — 1분 고양이 집사 레벨 테스트">
+<meta name="twitter:description" content="우리 고양이는 몇 단계 집사일까? 나이 고르고 7문항, 1분이면 내 집사 레벨 확인!">
+<meta name="twitter:image" content="https://kindtaro.github.io/cat-butlre-quiz/og-image.png">
+
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 상단 도감 띠 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <h1>🐾 삼냥이 집사 레벨업</h1>
+          <span class="brand-sub">고양이 도감 수첩</span>
+        </div>
+        <span class="level-stamp" id="level-stamp">Lv.1 갓 입문 집사</span>
+      </div>
+      <div class="xp-row">
+        <div class="xp-bar" role="progressbar" aria-label="경험치" aria-valuemin="0" aria-valuemax="100" id="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+        <span class="xp-text" id="xp-text">0 XP</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-chip">🔥 연속 <strong id="stat-streak">0</strong></span>
+        <span class="stat-chip">🎯 정답률 <strong id="stat-acc">-</strong></span>
+        <span class="stat-chip">📚 학습 <strong id="stat-learned">0/71</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══ 탭 1 : 퀴즈 ══ -->
+    <section class="tab-panel active" id="panel-quiz" role="tabpanel" aria-label="퀴즈 게임">
+      <div class="quiz-layout">
+        <div class="quiz-left">
+
+          <!-- ① 입구 : 나이 선택 → 맛보기 7문항 → 1분 결과 -->
+          <section class="card quick-entry" id="quick-entry" aria-labelledby="quick-title">
+            <div class="quick-head">
+              <span class="quick-badge">⏱️ 1분 테스트</span>
+              <h2 class="quick-title" id="quick-title">우리 고양이는 몇 단계 집사일까?</h2>
+              <p class="quick-sub">우리 고양이 나이를 고르면, 딱 맞는 <strong>맛보기 7문항</strong>으로 1분 안에 <strong>내 집사 레벨</strong>을 알려 드려요.</p>
+            </div>
+            <div class="age-picker" id="age-picker" role="group" aria-label="우리 고양이 나이 선택"></div>
+            <button type="button" class="btn primary big wide" id="btn-quick-start">
+              <span>🚀 맛보기 7문항 시작</span><small>1분이면 결과가 나와요 · 무료</small>
+            </button>
+            <p class="mini quick-hint" id="quick-hint" role="status">먼저 우리 고양이 나이를 골라 주세요 👆</p>
+            <button type="button" class="link-btn" id="btn-goto-precision">🎯 71문항 정밀 진단은 아래에서 →</button>
+          </section>
+
+          <!-- ② 맛보기 7문항 진행 -->
+          <section class="card quiz-card quick-flow" id="quick-flow" hidden aria-live="polite" aria-label="맛보기 7문항"></section>
+
+          <!-- ③ 결과 + 공유 카드 + 맞춤 추천 -->
+          <section class="quick-result" id="quick-result" hidden aria-live="polite" aria-label="맛보기 결과"></section>
+
+          <!-- ④ 71문항 정밀 진단 -->
+          <div id="precision-block">
+            <div class="hero">
+              <img src="./img/hero-cats.jpg" alt="이슬이·까꿍이·네로가 그림책과 퀴즈 카드를 펼쳐 놓고 공부하는 모습" width="1600" height="900">
+              <div class="hero-cap">
+                <span class="hero-pill">📖 오늘도 한 문제씩, 집사 레벨업!</span>
+              </div>
+            </div>
+            <div class="precision-head" id="precision-section">
+              <h2 class="precision-title">🎯 71문항 정밀 진단</h2>
+              <p class="section-note">생애주기 5단계 전체 71문항이에요. 전체 랜덤·레벨별·오답 복습 중 골라 이어서 풀어 보세요.</p>
+            </div>
+            <div class="chips" id="quiz-modes" role="group" aria-label="정밀 진단 모드 선택"></div>
+            <div class="card quiz-card" id="quiz-card" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <aside class="quiz-right">
+          <div class="card">
+            <h2 class="card-title"><span class="t-emoji">🏅</span> 나의 집사 등급</h2>
+            <div id="level-box"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-title"><span class="t-emoji">🗂️</span> 학습 기록</h2>
+            <div class="learned-row" id="learned-row"></div>
+            <p class="mini" id="wrong-summary"></p>
+            <div class="fb-actions">
+              <button class="btn sm" type="button" id="btn-review-wrong">🔁 오답만 다시 풀기</button>
+              <button class="btn sm ghost" type="button" id="btn-reset-quiz">기록 초기화</button>
+            </div>
+          </div>
+          <div class="card flat">
+            <h2 class="card-title"><span class="t-emoji">💡</span> 이 앱 쓰는 법</h2>
+            <p class="mini">① 우리 고양이 나이를 고르고 <strong>맛보기 7문항</strong>으로 시작해 보세요. 1분이면 칭호, 공유 카드, 맞춤 추천템이 나와요.<br>② 더 파고들고 싶을 땐 <strong>71문항 정밀 진단</strong>과 <strong>생애주기 가이드</strong>를 이어서 보세요. 맞힌 문제로 XP가 쌓이고 오답은 자동으로 오답노트에 담겨요.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ══ 탭 2 : 생애주기 가이드 ══ -->
+    <section class="tab-panel" id="panel-guide" role="tabpanel" aria-label="생애주기 가이드와 체크리스트">
+      <div class="subnav" id="guide-subnav" role="tablist" aria-label="가이드 구역"></div>
+      <div id="gp-stage" class="guide-sub"></div>
+      <div id="gp-health" class="guide-sub" hidden></div>
+      <div id="gp-nutrition" class="guide-sub" hidden></div>
+      <div id="gp-skin" class="guide-sub" hidden></div>
+      <div id="gp-wiki" class="guide-sub" hidden></div>
+    </section>
+
+    <!-- ══ 탭 3 : 추천템 ══ -->
+    <section class="tab-panel" id="panel-promo" role="tabpanel" aria-label="집사 추천템">
+      <div class="promo-notice" id="promo-notice-top"></div>
+      <a class="calc-btn" id="calc-btn-promo" href="https://kindtaro.github.io/cat-care-calculator/" target="_blank" rel="noopener noreferrer">
+        <span>🧮 고양이 칼로리·음수량 계산기<small>하루 급여량·물 섭취량을 우리 아이 체중으로 계산해요</small></span><span>→</span>
+      </a>
+      <div class="chips" id="promo-cats" role="group" aria-label="카테고리 선택"></div>
+      <div id="promo-grid" class="promo-grid"></div>
+      <div class="card" style="margin-top:14px">
+        <h2 class="card-title"><span class="t-emoji">📚</span> 티스토리 심층 리뷰 6편</h2>
+        <div class="review-list" id="promo-reviews"></div>
+      </div>
+      <div class="promo-notice" id="promo-notice-bottom"></div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <div class="footer-links">
+      <button type="button" class="link-btn" id="btn-privacy">🔒 개인정보처리방침</button>
+      <span class="footer-dot" aria-hidden="true">·</span>
+      <button type="button" class="link-btn" id="btn-contact">✉️ 문의</button>
+    </div>
+    <p>이 앱의 내용은 일반 정보이며, 진단·치료는 반드시 수의사와 상담하세요. ⚠️ 응급 신호가 보이면 즉시 동물병원에 가세요.</p>
+    <p class="footer-disclosure">📢 이 앱의 추천 링크 일부는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    <p>문항·가이드 설계 Claude · 한국 수의학 기준 팩트체크 Gemini · 일러스트 Muse (이슬이·네로·까꿍이)</p>
+  </footer>
+</div>
+
+<!-- 탭 3장 -->
+<nav class="tabbar" aria-label="메인 탭">
+  <div class="tabbar-inner" role="tablist">
+    <button class="tab-btn" role="tab" id="tab-quiz" aria-selected="true" aria-controls="panel-quiz" data-tab="quiz" type="button"><span class="tab-ico">🎮</span>퀴즈</button>
+    <button class="tab-btn" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" data-tab="guide" type="button"><span class="tab-ico">🐾</span>생애주기</button>
+    <button class="tab-btn" role="tab" id="tab-promo" aria-selected="false" aria-controls="panel-promo" data-tab="promo" type="button"><span class="tab-ico">🛍️</span>추천템</button>
+  </div>
+</nav>
+
+<!-- 개인정보처리방침 · 문의 모달 -->
+<div class="modal-mask" id="privacy-mask" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+  <div class="modal-box privacy-box">
+    <h3 id="privacy-title">🔒 개인정보처리방침 · 문의</h3>
+    <div class="privacy-body" id="privacy-body">
+      <section id="pv-privacy">
+        <h4>개인정보처리방침</h4>
+        <ul>
+          <li>이 앱은 회원가입·로그인이 없으며, 이름·전화번호·이메일·위치 등 <strong>개인정보를 수집하지 않습니다.</strong></li>
+          <li>퀴즈 기록·학습 기록·체크리스트는 이용자 기기의 브라우저 저장소(localStorage)에만 저장되며 서버로 전송되지 않습니다. 브라우저/앱 기록을 삭제하면 함께 사라집니다.</li>
+          <li>광고·분석 도구(쿠키 추적)를 사용하지 않습니다.</li>
+          <li>추천템의 <strong>쿠팡 파트너스</strong> 링크, <strong>티스토리</strong> 리뷰, <strong>고양이 계산기</strong> 등 외부 링크를 누르면 해당 사이트로 이동하며 그 사이트의 개인정보처리방침이 적용됩니다.</li>
+          <li>쿠팡 파트너스 고지: 이 앱의 추천 링크 일부는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</li>
+          <li>이 앱의 내용은 일반 정보이며 진단·치료를 대신하지 않습니다. 수의사와 상담하세요.</li>
+        </ul>
+        <p class="mini">시행일: 2026년 12월 27일</p>
+      </section>
+      <section id="pv-contact">
+        <h4>문의</h4>
+        <ul>
+          <li>앱 내용 오류·제안·광고 문의는 운영 블로그 댓글로 남겨 주세요.</li>
+          <li><a href="https://taro-lifehack.tistory.com/" target="_blank" rel="noopener noreferrer">taro-lifehack.tistory.com</a></li>
+        </ul>
+      </section>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" type="button" id="privacy-close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
