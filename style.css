@@ -565,3 +565,6 @@ img { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Sticky topbar scroll offset */
+#quiz-card, #quick-flow, #quick-result, #precision-section { scroll-margin-top: 160px; }
