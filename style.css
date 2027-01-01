@@ -536,6 +536,7 @@ img { max-width: 100%; display: block; }
 }
 .promo-notice.strong { font-size: .92rem; font-weight: 700; color: var(--ink); border-width: 2px; padding: 11px 13px; }
 .rec-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.promo-all { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px; }
 .rec-card { border-color: var(--apricot); }
 .rec-card .prod-name { flex: 1 1 55%; }
 .result-actions { border: 2px dashed var(--line); }

@@ -388,6 +388,7 @@
      ══════════════════════════════════════════════════════════════ */
   var QUICK_COUNT = 7;
   var SHARE_URL = 'https://kindtaro.github.io/cat-butlre-quiz/';
+  var BLOG_URL = 'https://taro-lifehack.tistory.com/';
   var CARD_FONT = 'Jua, Pretendard, "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
   // 단계별 칭호 (점수대 3단계: 0~2 / 3~4 / 5~7)
@@ -672,9 +673,9 @@
     h += '<div class="card rec-box" id="quick-recs">' +
       '<h3 class="card-title"><span class="t-emoji">🎯</span> 우리 아이에게 딱 맞는 추천템</h3>' +
       '<div class="promo-notice strong" role="note">📢 ' + esc(D.promo.disclosure) + '</div>' +
-      '<p class="section-note">' + (s.wrongCats.length ? '틀린 분야와 ' : '') + '고른 나이(' + esc(st.name) + ')에 맞춰 <strong>최대 3개</strong>만 골랐어요.</p>' +
+      '<p class="section-note">' + (s.wrongCats.length ? '틀린 분야와 ' : '') + '고른 나이(' + esc(st.name) + ')에 맞춰 <strong>핵심 3개</strong>만 골랐어요. 나머지 추천템과 솔직 리뷰는 티스토리 블로그에서 이어서 보세요.</p>' +
       '<div class="rec-grid">' + recs.map(recCardHtml).join('') + '</div>' +
-      '<div class="fb-actions"><button type="button" class="btn" data-qact="promo">🛍️ 추천템 18종 전체 보기</button></div>' +
+      '<div class="fb-actions"><a class="btn blog-more" href="' + BLOG_URL + '" target="_blank" rel="noopener noreferrer">📝 추천템·리뷰 더 보기 · 티스토리 블로그 →</a></div>' +
       '</div>';
 
     h += '<div class="card flat result-actions"><div class="fb-actions">' +
@@ -976,7 +977,6 @@
           setQuizView('entry'); scrollToQuestion(null);
         }
         else if (a === 'guide') { if (quick) goGuide('stage', quick.stageId); }
-        else if (a === 'promo') { goPromo('all'); }
         return;
       }
       var btn = e.target.closest('button');
@@ -1349,7 +1349,7 @@
   /* ── 추천템 ── */
   var currentPromoCat = 'all';
   var PROMO_CATS = [
-    { key: 'all', label: '전체' },
+    { key: 'all', label: '맞춤 추천' },
     { key: 'fountain', label: '급수기' },
     { key: 'litter', label: '모래' },
     { key: 'scratching', label: '스크래쳐' },
@@ -1376,10 +1376,10 @@
 
     var grid = $('#promo-grid');
     var html = '';
-    var list = D.promo.products.filter(function (p) { return currentPromoCat === 'all' || p.cat === currentPromoCat; });
+    var list = D.promo.products.filter(function (p) { return currentPromoCat !== 'all' && p.cat === currentPromoCat; });
 
     var slotHtml = '';
-    if (currentPromoCat === 'all' || currentPromoCat === 'food') {
+    if (currentPromoCat === 'food') {
       var promos = PROMO_PRODUCTS.filter(function (p) {
         return (p.cat === 'food' || p.cat === 'supp' || p.cat === 'toy') && p.name;
       });
@@ -1406,8 +1406,20 @@
       }
       if (slotHtml) slotHtml = '<div class="slot-grid">' + slotHtml + '</div>';
     }
-    // '전체'에서는 상품을 먼저, 슬롯은 뒤에 / '사료·영양제·장난감'에서는 슬롯을 먼저
+    // '사료·영양제·장난감'에서는 슬롯을 먼저
     if (currentPromoCat === 'food') html += slotHtml;
+
+    // '맞춤 추천'(all) — 18종 전체 대신 나이·결과 맞춤 핵심 3개만 노출하고 나머지는 티스토리 블로그로 보낸다
+    if (currentPromoCat === 'all') {
+      var recStageId = (quick && quick.stageId) ? quick.stageId : (selectedAge || 'adult');
+      var recWrongCats = (quick && quick.wrongCats) ? quick.wrongCats : [];
+      var coreRecs = buildRecommendations(recStageId, recWrongCats);
+      html += '<div class="promo-all">' +
+        '<p class="section-note">' + esc(stageById(recStageId).name) + ' 기준 <strong>핵심 3개</strong>만 골랐어요. 나머지 추천템과 솔직 리뷰는 티스토리 블로그에서 이어서 보세요.</p>' +
+        '<div class="rec-grid">' + coreRecs.map(recCardHtml).join('') + '</div>' +
+        '<div class="fb-actions"><a class="btn blog-more" href="' + BLOG_URL + '" target="_blank" rel="noopener noreferrer">📝 추천템·리뷰 더 보기 · 티스토리 블로그 →</a></div>' +
+        '</div>';
+    }
 
     list.forEach(function (p) {
       html += '<article class="prod-card">' +
@@ -1420,7 +1432,6 @@
         (p.review ? '<a class="btn" href="' + esc(p.review) + '" target="_blank" rel="noopener noreferrer">📝 티스토리 리뷰</a>' : '') +
         '</div></article>';
     });
-    if (currentPromoCat === 'all') html += slotHtml;
     if (!html) html = '<div class="prod-slot"><div class="slot-emoji">🐾</div><b>준비 중이에요</b></div>';
     grid.innerHTML = html;
 
